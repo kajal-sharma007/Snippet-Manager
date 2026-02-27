@@ -205,8 +205,15 @@ export default function SnippetCard({
     }
   };
 
+  const handleCardClick = () => {
+    router.push(`/snippets/${snippet._id}`);
+  };
+
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-4 hover:shadow-md hover:border-indigo-300 transition-all">
+    <div 
+      onClick={handleCardClick}
+      className="rounded-lg border border-gray-200 bg-white p-4 hover:shadow-md hover:border-indigo-300 transition-all cursor-pointer"
+    >
       {/* Header with Language Badge and Pin Toggle */}
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-2">
@@ -268,14 +275,11 @@ export default function SnippetCard({
       </div>
 
       {/* Title */}
-      <Link
-        href={`/snippets/${snippet._id}`}
-        className="block mb-2"
-      >
+      <div className="mb-2">
         <h4 className="font-semibold text-gray-900 hover:text-indigo-600 transition-colors">
           {snippet.title}
         </h4>
-      </Link>
+      </div>
 
       {/* Code Preview with Syntax Highlighting */}
       {snippet.code && (
@@ -324,6 +328,7 @@ export default function SnippetCard({
             <button
               onClick={(e) => {
                 e.preventDefault();
+                e.stopPropagation();
                 handleCopy(snippet.code);
               }}
               className="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded transition-colors"
@@ -346,6 +351,7 @@ export default function SnippetCard({
             <button
               onClick={(e) => {
                 e.preventDefault();
+                e.stopPropagation();
                 handleEdit(snippet._id);
               }}
               className="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded transition-colors"
@@ -368,6 +374,7 @@ export default function SnippetCard({
             <button
               onClick={(e) => {
                 e.preventDefault();
+                e.stopPropagation();
                 handleDelete(snippet._id, snippet.title);
               }}
               disabled={isDeleting}
